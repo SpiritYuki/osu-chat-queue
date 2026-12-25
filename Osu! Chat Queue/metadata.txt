@@ -1,0 +1,6 @@
+Usecase: obs-overlay, ingame
+Name: osu! Chat Queue
+Author: SpiritYuki
+Version: 1.0.0
+CompatibleWith: tosu
+Resolution: 480x500

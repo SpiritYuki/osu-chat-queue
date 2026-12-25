@@ -1,0 +1,165 @@
+@font-face {
+  font-family: Manrope;
+  src: url("manrope.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+:is(#more, .artist, .rating, .difficulty, .mapper):empty { display: none; }
+html, body { margin: 0; overflow: hidden; background: transparent; }
+body {
+  --accent: #ff70a8;
+  --surface: rgb(12 13 15 / 90%);
+  --muted: #b9bbc1;
+  --rule: 1px solid rgb(255 255 255 / 12%);
+  color: #f7f7f8;
+  font: 500 min(3.333333vw, 16px)/1.2 Manrope, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+body.preview {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  background: #232830;
+}
+
+#overlay {
+  width: min(100vw, 480px);
+  padding: .5em;
+}
+#panel, #status {
+  padding: 0 1.25em;
+  background: var(--surface);
+  border-radius: .3em;
+}
+header, .requester, .track, .details, #status {
+  display: flex;
+  align-items: center;
+}
+header {
+  height: 3em;
+  justify-content: space-between;
+  white-space: nowrap;
+}
+h1 { margin: 0; font-size: 1.05em; font-weight: 680; letter-spacing: -.015em; }
+#count { color: var(--muted); font-weight: 500; margin-left: .1em; }
+#hint, #paused, #more { color: var(--muted); font-size: .825em; }
+#more { border-top: var(--rule); line-height: 2; }
+
+#rows { margin: 0; padding: 0; list-style: none; }
+li {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  align-content: center;
+  column-gap: 1em;
+  row-gap: var(--gap, .18em);
+  height: 2.8em;
+  border-top: var(--rule);
+}
+li:first-child::before {
+  content: "";
+  position: absolute;
+  left: -1.25em;
+  width: max(2px, .125em);
+  height: calc(100% - 1.25em);
+  background: var(--accent);
+}
+#rows a {
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: .17em;
+}
+#rows .map { color: #d5d6da; }
+.dashboard #rows .map { text-decoration: underline dotted; }
+#rows .map:is(:hover, :focus-visible), #rows .track:hover .song { text-decoration: underline; }
+#rows :is(a, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.request-id { display: flex; align-items: center; gap: .25em; }
+.map {
+  font: 400 1em/1.2 "Cascadia Mono", Consolas, monospace;
+}
+.hash { margin-right: .07em; color: var(--muted); }
+#rows li:first-child .map, li:first-child .hash { color: var(--accent); }
+
+/* Give the icon a larger hit area above the ID, clear of the song link. */
+.skip {
+  visibility: hidden;
+  width: 1.5em;
+  height: 1.5em;
+  margin: -.31em 0 0;
+  padding: .31em 0 0;
+  border: 0;
+  background: none;
+  color: #898c96;
+  font: inherit;
+  cursor: pointer;
+}
+.skip svg { display: block; width: 1em; height: 1em; margin: auto; }
+li:hover .skip, li:has(:focus-visible) .skip { visibility: visible; }
+@media (pointer: coarse) { .skip { visibility: visible; } }
+.skip:is(:hover, :focus-visible) { color: #d5d6da; }
+
+.requester {
+  min-width: 0;
+  justify-content: flex-end;
+  gap: .44em;
+  font-size: .87em;
+  color: #cdcdd2;
+}
+.requester svg { flex: none; width: 1em; fill: currentColor; }
+li:not([data-source="twitch"]) .twitch, li:not([data-source="tiktok"]) .tiktok,
+.anonymous .name { display: none; }
+.name, .song, .artist, .difficulty, .mapper {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.track, .details {
+  display: none;
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.information li:not([data-info="missing"]) { height: var(--row, 5.5em); }
+.information li:not([data-info="missing"]) :is(.track, .details) { display: flex; }
+.track { gap: .45em; font-size: var(--track, 1.04em); }
+.song { font-weight: 670; letter-spacing: -.012em; }
+.artist { flex: none; max-width: 49%; color: #c5c6ca; font-size: .86em; }
+.artist::before { content: "–"; margin-right: .45em; color: #94979d; }
+.details { font-size: var(--details, .84em); color: var(--muted); gap: .65em; }
+.rating { flex: none; color: #d7d7d9; font-weight: 550; }
+.rating::after { content: "★"; font-size: .85em; margin-left: .16em; }
+.mapper { max-width: 40%; }
+.mapper::before { content: "·  by "; white-space: pre; }
+li[data-info="pending"] { grid-template-rows: auto auto 0; }
+li[data-info="pending"] .song { font-weight: 400; color: var(--muted); }
+
+/* Fit the list, optional overflow count and connection diagnostics into 480 × 500. */
+#overlay[data-rows="5"] { --row: 5em; --gap: .12em; }
+#overlay[data-rows="6"] {
+  --row: 4.18em;
+  --gap: .06em;
+  --track: .96em;
+  --details: .8em;
+}
+#overlay.with-status:is([data-rows="5"], [data-rows="6"]) { font-size: 93%; }
+#status {
+  margin-top: .35em;
+  padding: .6em .85em;
+  justify-content: space-between;
+  font-size: .8em;
+  color: var(--muted);
+}
+#status span[data-state="ok"] { color: #f4f4f4; }
+#status span[data-state="ok"][data-messages]::after {
+  content: " (" attr(data-messages) ")";
+  color: var(--muted);
+}
+#status span[data-state="wait"] { color: #eed19d; }
+#status span[data-state="error"] { color: #ff9699; }
+#status:has(#feedback:not([hidden])) span { display: none; }
+#feedback { color: #f4f4f4; }

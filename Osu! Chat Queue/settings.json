@@ -1,0 +1,146 @@
+[
+  {
+    "uniqueID": "twitchChannel",
+    "type": "text",
+    "title": "Twitch channel",
+    "description": "Leave blank to turn Twitch off.",
+    "options": "",
+    "value": ""
+  },
+  {
+    "uniqueID": "ssnDock",
+    "type": "password",
+    "title": "Social Stream Ninja Chat Dock link",
+    "description": "For TikTok without an Euler key (ignore if you don't use Social Stream Ninja).",
+    "options": "",
+    "value": ""
+  },
+  {
+    "uniqueID": "tiktokChannel",
+    "type": "text",
+    "title": "TikTok LIVE username",
+    "description": "Required only for Euler.",
+    "options": "",
+    "value": ""
+  },
+  {
+    "uniqueID": "eulerKey",
+    "type": "password",
+    "title": "Euler Stream API key (REQUIRED FOR TIKTOK)",
+    "description": "Get a key at [eulerstream.com](https://www.eulerstream.com/).",
+    "options": "",
+    "value": ""
+  },
+  {
+    "uniqueID": "hostRequest",
+    "type": "text",
+    "title": "Host request",
+    "description": "Add a map by ID or link.",
+    "options": "",
+    "value": ""
+  },
+  {
+    "uniqueID": "skipRequest",
+    "type": "text",
+    "title": "Skip request",
+    "description": "Type in **next** or a map ID to skip.",
+    "options": "",
+    "value": ""
+  },
+  {
+    "uniqueID": "cooldownSeconds",
+    "type": "number",
+    "title": "Request cooldown (seconds)",
+    "description": "Per viewer. Set to 0 to disable.",
+    "options": "",
+    "value": 0
+  },
+  {
+    "uniqueID": "idType",
+    "type": "options",
+    "title": "Match plain numbers to",
+    "description": "A set includes all difficulties.",
+    "options": ["Beatmap or set", "Beatmap only", "Set only"],
+    "value": "Beatmap or set"
+  },
+  {
+    "uniqueID": "skipInvalid",
+    "type": "checkbox",
+    "title": "Skip invalid IDs",
+    "description": "Check IDs with mirror.hinamizawa.ai.",
+    "options": "",
+    "value": true
+  },
+  {
+    "uniqueID": "matchSet",
+    "type": "checkbox",
+    "title": "Clear on any difficulty",
+    "description": "Clear all requests for that set.",
+    "options": "",
+    "value": true
+  },
+  {
+    "uniqueID": "useOsuDirect",
+    "type": "checkbox",
+    "title": "Open requests in osu!direct",
+    "description": "Requires osu!supporter.",
+    "options": "",
+    "value": false
+  },
+  {
+    "uniqueID": "visibleRows",
+    "type": "number",
+    "title": "Visible requests",
+    "description": "Show 1 to 6 rows.",
+    "options": "",
+    "value": 5
+  },
+  {
+    "uniqueID": "accent",
+    "type": "color",
+    "title": "Accent color",
+    "description": "Highlights the next map.",
+    "options": "",
+    "value": "#ff70a8"
+  },
+  {
+    "uniqueID": "showInfo",
+    "type": "checkbox",
+    "title": "Show beatmap information",
+    "description": "Song, stars, difficulty and mapper.",
+    "options": "",
+    "value": true
+  },
+  {
+    "uniqueID": "showNames",
+    "type": "checkbox",
+    "title": "Show requester names",
+    "description": "Next to each map ID.",
+    "options": "",
+    "value": true
+  },
+  {
+    "uniqueID": "hideEmpty",
+    "type": "checkbox",
+    "title": "Hide the empty queue",
+    "description": "Status stays visible if enabled.",
+    "options": "",
+    "value": false
+  },
+  {
+    "uniqueID": "paused",
+    "type": "checkbox",
+    "title": "Pause new requests",
+    "description": "Played maps still clear.",
+    "options": "",
+    "value": false
+  },
+  {
+    "uniqueID": "showStatus",
+    "type": "checkbox",
+    "title": "Show connection status",
+    "description": "Includes chat counts and skip reasons.",
+    "options": "",
+    "value": false
+  }
+]

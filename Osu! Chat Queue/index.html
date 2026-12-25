@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>osu! Chat Queue</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="queue.js"></script>
+  <script defer src="beatmaps.js"></script>
+  <script defer src="feeds.js"></script>
+  <script defer src="sync.js?v=1.12.2"></script>
+  <script defer src="socialstream.js"></script>
+  <script defer src="index.js"></script>
+</head>
+<body>
+  <main id="overlay" hidden>
+    <section id="panel" aria-labelledby="title">
+      <header>
+        <h1 id="title">osu! Chat Queue <span id="count"></span></h1>
+        <span id="hint">Send a map ID/link in chat</span>
+        <span id="paused" hidden>Requests paused</span>
+      </header>
+      <ol id="rows" aria-live="polite"></ol>
+      <div id="more"></div>
+    </section>
+    <aside id="status" hidden>
+      <span id="tosuStatus"></span>
+      <span id="twitchStatus"></span>
+      <span id="tiktokStatus"></span>
+      <output id="feedback" hidden></output>
+    </aside>
+  </main>
+  <template id="item">
+    <li>
+      <div class="request-id">
+        <a class="map" target="_blank" rel="noopener noreferrer"><span class="hash">#</span><span class="id"></span></a>
+        <button class="skip" type="button">
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M3 3.5 9.5 8 3 12.5Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/>
+            <path d="M12.5 3.5v9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <span class="requester">
+        <svg class="twitch" viewBox="0 0 24 24" role="img" aria-label="Twitch">
+          <path fill-rule="evenodd" d="M5 1 1 5v15h5v4l4-4h4l8-8V1ZM6 3v12h4v3l3-3h3l4-4V3ZM11 6h2v5h-2zm5 0h2v5h-2z"/>
+        </svg>
+        <svg class="tiktok" viewBox="0 0 24 24" role="img" aria-label="TikTok">
+          <path d="M13 2h3.7a5.6 5.6 0 0 0 5 5.1v3.8a9.2 9.2 0 0 1-5-1.7v6.4A6.8 6.8 0 1 1 10 8.8v3.9a3 3 0 1 0 3 3Z"/>
+        </svg>
+        <bdi class="name"></bdi>
+      </span>
+      <a class="track" target="_blank" rel="noopener noreferrer" tabindex="-1">
+        <bdi class="song">Loading beatmap…</bdi><bdi class="artist"></bdi>
+      </a>
+      <span class="details">
+        <span class="rating"></span>
+        <bdi class="difficulty"></bdi>
+        <bdi class="mapper"></bdi>
+      </span>
+    </li>
+  </template>
+</body>
+</html>

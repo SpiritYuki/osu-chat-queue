@@ -1,0 +1,10 @@
+[
+  {
+    "uniqueID": "queue",
+    "type": "text",
+    "title": "Shared queue",
+    "description": "Local queue data for osu! Chat Queue.",
+    "options": "",
+    "value": ""
+  }
+]

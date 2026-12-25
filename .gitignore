@@ -1,0 +1,14 @@
+# Local tosu settings and queue history
+settings/
+*.values.json
+.env
+.env.*
+*.log
+
+# Release downloads and local tools
+*.zip
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store
